@@ -4,9 +4,13 @@
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "preinstall": "npx only-allow pnpm",
+    "dev": "node scripts/with-key.mjs next dev",
+    "build": "node scripts/with-key.mjs next build",
+    "start": "node scripts/with-key.mjs next start",
+    "encrypt": "dotenvx encrypt -f .env.local",
+    "setup-key": "node scripts/setup-key.mjs",
+    "decrypt": "node scripts/with-key.mjs dotenvx decrypt -f .env.local --stdout",
     "lint": "eslint ."
   },
   "dependencies": {
@@ -31,6 +35,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@dotenvx/dotenvx": "^2.38.2",
     "@svgr/webpack": "^8.1.0",
     "@tailwindcss/typography": "^0.5.20",
     "@types/node": "18.14.2",

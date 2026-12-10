@@ -3,4 +3,5 @@ packages:
 allowBuilds:
   react-p5: true
 overrides:
+  "@next/env": "npm:@dotenvx/next-env"
   postcss-selector-parser@<6.1.5: ^6.1.5
