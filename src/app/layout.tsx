@@ -1,6 +1,6 @@
 import { Noto_Serif_JP, UnifrakturCook } from "next/font/google";
 import "@/app/globals.css";
-import Boid3D from "@/components/Boid3D";
+import ThornsBackground from "@/components/ThornsBackground";
 import Link from "next/link";
 import { Metadata } from "next";
 import SecretMessage from "@/components/SecretMessage";
@@ -29,7 +29,7 @@ export default async function RootLayout({
   return (
     <html lang="ja" className={`${notoSerif.variable} ${unifrakturCook.variable}`}>
       <body className={notoSerif.className}>
-        <Boid3D />
+        <ThornsBackground />
         <SecretMessage />
         {children}
         <footer className="flex flex-row space-x-3 mt-3 justify-center text-center font-display">
