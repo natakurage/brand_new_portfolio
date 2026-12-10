@@ -2,7 +2,9 @@
 
 @plugin "@tailwindcss/typography";
 
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: false;
+}
 @plugin "daisyui/theme" {
   name: "dark";
   default: true;
@@ -10,9 +12,9 @@
   color-scheme: "dark";
   --color-primary: #ED5126;
   --color-secondary: #382E38;
-  --color-accent: #02DEE5;
-  --color-neutral: #1A3752;
-  --color-base-100: #0F1A29;
+  --color-accent: #8FB8C9;
+  --color-neutral: #1C2733;
+  --color-base-100: #0A1018;
   --color-base-200: color-mix(in oklch, var(--color-base-100), black 7%);
   --color-base-300: color-mix(in oklch, var(--color-base-100), black 14%);
   --color-primary-content: color-mix(in oklch, var(--color-primary), black 75%);
@@ -20,6 +22,9 @@
   --color-accent-content: color-mix(in oklch, var(--color-accent), black 75%);
   --color-neutral-content: color-mix(in oklch, var(--color-neutral), white 75%);
   --color-base-content: color-mix(in oklch, var(--color-base-100), white 75%);
+  --bg-from: oklch(45% 0.08 228);
+  --bg-via: #111C27;
+  --bg-to: #000000;
 };
 
 @layer utilities {
@@ -28,7 +33,7 @@
   }
 
   ::selection {
-    @apply bg-[#ed5126] text-slate-900;
+    @apply bg-primary text-primary-content;
   }
 }
 

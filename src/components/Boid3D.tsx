@@ -228,7 +228,7 @@ export const SketchComponent = () => {
   return (
     <div
       ref={gltfCanvasParentRef}
-      className="w-lvw h-lvh fixed z-[-1000] bg-linear-to-b via-30% from-cyan-700 via-[#1A3752] to-[#020C15]"
+      className="w-lvw h-lvh fixed z-[-1000] bg-linear-to-b via-30% from-(--bg-from) via-(--bg-via) to-(--bg-to)"
     >
       <Canvas
         frameloop="always"
