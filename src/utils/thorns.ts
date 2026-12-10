@@ -42,6 +42,8 @@ const ASH = {
   area: 9000,           // 粒1つあたりの画面の面積（px²）。小さくすると増える
   ember: .05,           // 火の粉になる割合
 };
+const SETTLE_FRAMES = 20;   // 伸び始める前に続けて滑らかであってほしいコマ数
+const SETTLE_TIMEOUT = 4;   // それでも伸び始めるまでの秒数
 const INK = "#020406";
 const SEG = 12;
 
@@ -229,6 +231,8 @@ export function startThorns(canvas: HTMLCanvasElement) {
   let sg: CanvasRenderingContext2D;
   let copier: Copier | null = null;
   let t0: number | null = null;
+  let firstFrame: number | null = null;
+  let smoothFrames = 0;
   let nextPrint = 0;
   let jx = 0, jy = 0;
 
@@ -317,7 +321,14 @@ export function startThorns(canvas: HTMLCanvasElement) {
   };
 
   const drawVines = (t: number, dt: number) => {
-    if (t0 === null) t0 = t;
+    // 読み込み直後はページの準備でメインスレッドが数百 ms 単位で止まり、伸びる途中が飛んでしまう。
+    // コマが滑らかに続くようになってから伸ばし始める（遅い端末で待ち続けないよう上限を設ける）
+    if (t0 === null) {
+      if (firstFrame === null) firstFrame = t;
+      const settled = document.readyState === "complete" && smoothFrames >= SETTLE_FRAMES;
+      if (reduceMotion || settled || t - firstFrame > SETTLE_TIMEOUT) t0 = t;
+      else return;
+    }
     // 最初に勢いよく伸び、最後はゆっくり止まる
     const p = reduceMotion ? 1 : Math.min(1, (t - t0) / MOTION.growSec);
     // 伸びきった後は上限を外し、VINE で長くしても先が切れないようにする
@@ -363,6 +374,7 @@ export function startThorns(canvas: HTMLCanvasElement) {
   let raf = 0;
   let last = performance.now();
   const frame = (now: number) => {
+    smoothFrames = now - last < 25 ? smoothFrames + 1 : 0;
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
     const t = now / 1000;
