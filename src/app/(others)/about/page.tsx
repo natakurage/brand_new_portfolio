@@ -20,59 +20,47 @@ export const metadata: Metadata = {
 const keywords = [
   {
     text: "ネットサーフィン",
-    icon: TbWorld,
-    colorClass: "bg-sky-700"
+    icon: TbWorld
   },
   {
     text: "ヘヴィメタル",
-    icon: LuHandMetal,
-    colorClass: "bg-purple-800"
+    icon: LuHandMetal
   },
   {
     text: "ロック",
-    icon: FaRegHandRock,
-    colorClass: "bg-orange-800"
+    icon: FaRegHandRock
   },
   {
     text: "ギター",
-    icon: GiGuitar,
-    colorClass: "bg-red-700"
+    icon: GiGuitar
   },
   {
     text: "曲作り",
-    icon: GiMusicalScore,
-    colorClass: "bg-pink-700"
+    icon: GiMusicalScore
   },
   {
     text: "自然科学",
-    icon: MdOutlineScience,
-    colorClass: "bg-lime-600"
+    icon: MdOutlineScience
   },
   {
     text: "Python",
-    icon: FaPython,
-    colorClass: "bg-blue-700"
+    icon: FaPython
   },
   {
     text: "JavaScript",
-    iconColorClass: "text-neutral-800",
-    icon: FaJs,
-    colorClass: "bg-yellow-400",
+    icon: FaJs
   },
   {
     text: "TypeScript",
-    icon: SiTypescript,
-    colorClass: "bg-blue-700",
+    icon: SiTypescript
   },
   {
     text: "C++",
-    icon: TbBrandCpp,
-    colorClass: "bg-indigo-800"
+    icon: TbBrandCpp
   },
   {
     text: "Blender",
-    icon: SiBlender,
-    colorClass: "bg-orange-600",
+    icon: SiBlender
   }
 ];
 
@@ -107,13 +95,13 @@ export default function AboutPage() {
         className="flex flex-row flex-wrap gap-3 justify-center"
       >
       {
-        keywords.map(({ text, icon: Icon, colorClass, iconColorClass: className }) => 
+        keywords.map(({ text, icon: Icon }) => 
           <div
             key={text}
-            className={`tooltip p-3 rounded-md ${colorClass} hover:translate-y-[-0.1rem] transition-[transform]`}
+            className="tooltip p-3 bg-black/60 border border-base-content/30 text-base-content hover:text-primary hover:border-primary hover:-translate-y-0.5 transition-[color,border-color,translate]"
             data-tip={text}
           >
-            <Icon size={48} color={className} />
+            <Icon size={48} />
           </div>
         )
       }

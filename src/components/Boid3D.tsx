@@ -150,7 +150,7 @@ const SingleBoid = ({boid, width, depth, height}: BoidProps) => {
         color="#382E38"
         roughness={0.4}
         transparent
-        opacity={0.5}
+        opacity={0.15}
       />
       <Sphere
         scale={[0.3,0.3,0.3]}
