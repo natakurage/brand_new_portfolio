@@ -18,6 +18,7 @@ export default function ThornsBackground() {
     >
       <div className="absolute inset-0 bg-gray-950/40" />
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+      <div className="grain absolute inset-0" />
     </div>
   );
 }
