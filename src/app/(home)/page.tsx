@@ -3,6 +3,7 @@ import Image from 'next/image';
 import NatakurageLogo from "public/images/logos/natakurage_logo_vector.svg";
 import MinamoLogo from "public/images/logos/minamo_logo_vector.svg";
 import NavBar from '@/components/NavBar';
+import Condensed from '@/components/Condensed';
 import { TopImage } from '@/components/TopImage';
 import { CursorCircleMask } from '@/components/CursorCircleMask';
 import Socials from '@/components/Socials';
@@ -60,16 +61,16 @@ export default function Home() {
           </div>
           <main className="mx-auto container space-y-10 px-3 animate-slide-in-bottom animate-blur-out">
             <div className="flex flex-col md:flex-row gap-y-24 justify-center items-center">
-              <div className="text-2xl flex flex-col text-center md:shrink-0">
-                <span className="inline-block"><span className="font-black text-8xl">極限</span>による</span>
-                <span className="inline-block"><span className="font-black text-8xl">解放</span>。</span>
+              <div className="text-2xl flex flex-col text-center md:shrink-0 font-display">
+                <span className="inline-block"><span className="font-black text-8xl"><Condensed>極限</Condensed></span><Condensed>による</Condensed></span>
+                <span className="inline-block"><span className="font-black text-8xl"><Condensed>解放</Condensed></span><Condensed>。</Condensed></span>
               </div>
               <div className="space-y-1 text-center">
-                <h1 className="text-4xl">
-                  <span className="inline-block">ナタクラゲ /</span>&nbsp;
-                  <span className="inline-block">千本槍みなも</span>
+                <h1 className="text-4xl font-display">
+                  <span className="inline-block font-bold"><Condensed>{"ナタクラゲ /\u00a0"}</Condensed></span>
+                  <span className="inline-block font-bold"><Condensed>千本槍みなも</Condensed></span>
                 </h1>
-                <p>&quot;Virtual&quot; Metal Project / Writer, Programmer, 3D Artist / VTuber</p>
+                <p className="font-display text-lg">&quot;Virtual&quot; Metal Project / Writer, Programmer, 3D Artist / VTuber</p>
               </div>
             </div>
 

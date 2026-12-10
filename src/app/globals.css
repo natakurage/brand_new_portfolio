@@ -30,9 +30,18 @@
   --bg-to: #000000;
 };
 
+@theme inline {
+  --font-display: var(--font-unifraktur-cook), var(--font-noto-serif-jp), serif;
+}
+
 @layer utilities {
   :root {
     @apply font-serif;
+  }
+
+  .font-display {
+    /* UnifrakturCook は 700 しかない */
+    font-synthesis-weight: none;
   }
 
   ::selection {

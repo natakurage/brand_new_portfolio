@@ -36,7 +36,7 @@ export default function NavBar({ className } : { className?: string }) {
     <nav className={
       "w-full max-w-xl px-3"
       + " flex flex-row flex-wrap gap-x-5 gap-y-2 justify-around"
-      + " text-lg"
+      + " text-lg font-display"
       + " " + (className ?? "")
     }
     >

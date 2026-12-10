@@ -1,4 +1,5 @@
 import VRMCanvas from '@/components/VRMCanvas';
+import Condensed from '@/components/Condensed';
 import { Metadata } from 'next';
 import { MdWatchLater, MdOutlineScience } from "react-icons/md";
 import { LuHandMetal } from "react-icons/lu";
@@ -68,9 +69,9 @@ export default function AboutPage() {
   const { profileTable, timeLineEvents } = about;
   return (
     <>
-      <div className="text-6xl text-end rotate-6 z-10 relative font-black">
-        <span className="inline-block">痛みを</span>
-        <span className="inline-block">越えろ。</span>
+      <div className="text-6xl text-end rotate-6 z-10 relative font-black font-display">
+        <span className="inline-block"><Condensed>痛みを</Condensed></span>
+        <span className="inline-block"><Condensed>越えろ。</Condensed></span>
       </div>
       <div className="flex flex-col sm:flex-row-reverse items-center">
         <div className="max-w-64 w-full sm:w-1/3 p-2 shrink-0 motion-safe:animate-float">
@@ -80,7 +81,7 @@ export default function AboutPage() {
           />
         </div>
         <div className="text-center space-y-1">
-          <h2 className="text-3xl font-bold">ナタクラゲ</h2>
+          <h2 className="text-3xl font-bold font-display"><Condensed>ナタクラゲ</Condensed></h2>
           <div className="text-sm">作曲 / ギター / 小説 / プログラマー / 3DCGアーティスト / 「千本槍みなも」運営 / Reproducible Freedom主宰</div>
         </div>
       </div>
@@ -106,9 +107,9 @@ export default function AboutPage() {
         )
       }
       </div>
-      <div className="text-4xl sm:text-6xl -rotate-6 z-10 relative font-black text-start my-5">
-        <span className="inline-block">地獄でお会い</span>
-        <span className="inline-block">しましょう。</span>
+      <div className="text-4xl sm:text-6xl -rotate-6 z-10 relative font-black font-display text-start my-5">
+        <span className="inline-block"><Condensed>地獄でお会い</Condensed></span>
+        <span className="inline-block"><Condensed>しましょう。</Condensed></span>
       </div>
       <div className="flex flex-col sm:flex-row items-center">
         <div className="relative max-w-96 sm:w-2/3 p-2 shrink-0 w-full h-96 sm:h-auto sm:self-stretch motion-safe:animate-jump-pulse">
@@ -121,7 +122,7 @@ export default function AboutPage() {
           />
         </div>
         <div className="flex-1 space-y-2">
-          <h2 className="text-3xl text-center font-bold">千本槍みなも</h2>
+          <h2 className="text-3xl text-center font-bold font-display"><Condensed>千本槍みなも</Condensed></h2>
           <table className="table table-sm">
             <tbody>
             {
