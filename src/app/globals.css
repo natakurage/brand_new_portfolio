@@ -22,6 +22,9 @@
   --color-accent-content: color-mix(in oklch, var(--color-accent), black 75%);
   --color-neutral-content: color-mix(in oklch, var(--color-neutral), white 75%);
   --color-base-content: color-mix(in oklch, var(--color-base-100), white 75%);
+  --radius-selector: 0;
+  --radius-field: 0;
+  --radius-box: 0;
   --bg-from: oklch(45% 0.08 228);
   --bg-via: #111C27;
   --bg-to: #000000;
