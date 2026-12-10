@@ -110,8 +110,8 @@ body::after {
   --animate-jump-pulse: jump-pulse 3s ease-in-out infinite;
 
   @keyframes back-blur-in {
-    0% { backdrop-filter: blur(0); }
-    100% { backdrop-filter: blur(2px); }
+    0% { backdrop-filter: blur(0) grayscale(0) brightness(1); }
+    100% { backdrop-filter: blur(2px) grayscale(0.45) brightness(0.85); }
   }
 
   @keyframes blur-out {
