@@ -26,6 +26,7 @@ export default function Home() {
             alt="Natakurage Key Visual"
             quality={100}
             fill
+            sizes="100vw"
             preload
             className="object-cover object-[50%_50%] mask-gradient"
           />
@@ -35,6 +36,7 @@ export default function Home() {
               alt="Natakurage Key Visual"
               quality={100}
               fill
+              sizes="100vw"
               preload
               className="object-cover object-[50%_50%] mask-gradient"
             />

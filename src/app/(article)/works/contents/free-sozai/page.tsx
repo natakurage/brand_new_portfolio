@@ -84,6 +84,7 @@ export default function Page() {
             src={getStoragePath("/images/shit.png")}
             alt="shit"
             fill
+            sizes="384px"
           />
         </Link>
       </div>

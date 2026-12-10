@@ -50,6 +50,7 @@ function WorkCard({ title, img, content, vid, href }: WorkCardProps) {
             src={getStoragePath(img)}
             alt={title}
             fill
+            sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
             priority
             className="m-auto object-contain"
           />

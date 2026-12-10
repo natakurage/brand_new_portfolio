@@ -16,6 +16,7 @@ export default function GalleryCard({ src, title, content } : { src: string, tit
             src={src}
             alt={title}
             fill
+            sizes="(min-width: 768px) 33vw, 100vw"
             className="object-contain"
           />
         </figure>
@@ -36,6 +37,7 @@ export default function GalleryCard({ src, title, content } : { src: string, tit
               src={src}
               alt={title}
               fill
+              sizes="90vw"
               className="object-contain"
             />
           </div>

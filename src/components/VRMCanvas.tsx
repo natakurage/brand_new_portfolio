@@ -117,6 +117,7 @@ const GltfSingleCanvas = (
               src={imgFilename}
               alt="Natakurage Portrait"
               fill
+              sizes="(min-width: 1536px) 1536px, 100vw"
               priority
               className="not-prose object-contain"
             />

@@ -117,6 +117,7 @@ export default function AboutPage() {
             src={getStoragePath("/images/natakurage_choke_2.png")}
             alt="千本槍みなも"
             fill
+            sizes="384px"
             priority
             className="object-contain"
           />
