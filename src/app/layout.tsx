@@ -28,7 +28,7 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang="ja" className={`${notoSerif.variable} ${unifrakturCook.variable}`}>
-      <body className={notoSerif.className}>
+      <body className={`${notoSerif.className} min-h-svh flex flex-col`}>
         <ThornsBackground />
         <SecretMessage />
         {children}

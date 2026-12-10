@@ -18,7 +18,7 @@ export default function Home() {
 
   return (
     <>
-      <div className="relative">
+      <div className="relative flex-1 flex flex-col">
         <div className="h-screen absolute top-0 left-0 w-full z-[-1]">
           <TopImage
             hsrc={getStoragePath("/images/posters/poster4_h_new_2.png")}
@@ -47,9 +47,9 @@ export default function Home() {
             className="w-full h-full animate-back-blur-in"
           />
         </div>
-        <div className="flex flex-col items-center gap-64">
+        <div className="flex flex-col items-center justify-between gap-12 flex-1">
           <div className="flex flex-row w-full justify-between animate-blur-out">
-            <div className="w-1/2 sm:w-1/3 p-2 sm:p-5">
+            <div className="w-1/2 sm:w-1/3 max-h-[35svh] p-2 sm:p-5">
               <NatakurageLogo
                 className="w-full h-full"
                 fill="#ED5126"
@@ -57,7 +57,7 @@ export default function Home() {
                 filter="drop-shadow(0 0 12px maroon)"
                 />
             </div>
-            <div className="w-1/2 sm:w-1/3 p-2 sm:p-5">
+            <div className="w-1/2 sm:w-1/3 max-h-[35svh] p-2 sm:p-5">
               <MinamoLogo className="w-full h-full" />
             </div>
           </div>
