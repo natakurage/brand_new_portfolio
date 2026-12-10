@@ -1,6 +1,6 @@
 import { FaYoutube, FaGithub, FaKey } from 'react-icons/fa';
 import { FaXTwitter, FaBluesky } from 'react-icons/fa6';
-import { TbLetterN } from 'react-icons/tb';
+import { SiNote } from 'react-icons/si';
 
 export const socials = [
     {
@@ -17,7 +17,7 @@ export const socials = [
     },
     {
       text: "Note",
-      icon: TbLetterN,
+      icon: SiNote,
       href: "https://note.com/minamo_ntk"
     },
     {
