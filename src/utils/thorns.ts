@@ -138,7 +138,8 @@ void main() {
 
 interface Copier {
   canvas: HTMLCanvasElement;
-  print(src: HTMLCanvasElement): void;
+  /** reseed が false なら、トナーのむらを前の1枚と同じにする */
+  print(src: HTMLCanvasElement, reseed?: boolean): void;
   dispose(): void;
 }
 
@@ -183,9 +184,9 @@ function makeCopier(w: number, h: number): Copier | null {
   const seed = u("seed");
   return {
     canvas,
-    print(src) {
+    print(src, reseed = true) {
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
-      gl.uniform1f(seed, Math.floor(Math.random() * 100));
+      if (reseed) gl.uniform1f(seed, Math.floor(Math.random() * 100));
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
     dispose() {
@@ -274,7 +275,9 @@ export function startThorns(canvas: HTMLCanvasElement) {
     let motion = 0;
     const pts: [number, number, number][] = [[x, y, ang]];
     for (let i = 0; i < br.n; i++) {
-      if (d0 + i * SEG > grow) break;
+      // 伸びている途中の節も伸びた分だけ描く。節単位で出すと 12px ずつ飛んで見える
+      const len = Math.min(SEG, grow - (d0 + i * SEG));
+      if (len <= 0) break;
       // カーソルから遠ざかる向きへ関節を曲げる。位置を直接押すと線が折れるので角度で曲げ、
       // ばねで追わせて、触れたときにしなり、離れるとゆっくり戻るようにする
       const dx = x - mouse.x, dy = y - mouse.y, d = Math.hypot(dx, dy);
@@ -287,9 +290,10 @@ export function startThorns(canvas: HTMLCanvasElement) {
       motion += Math.abs(br.bendV[i]);
       // 根元から先へ位相をずらし、先端ほど大きく揺れる
       ang += br.rel[i] + (Math.PI / 2 - ang) * br.hang + Math.sin(t * v.speed + v.phase - i * .12) * MOTION.sway + br.bend[i];
-      x += Math.cos(ang) * SEG;
-      y += Math.sin(ang) * SEG;
+      x += Math.cos(ang) * len;
+      y += Math.sin(ang) * len;
       pts.push([x, y, ang]);
+      if (len < SEG) break;
     }
     if (g) {
       const width = (i: number) => br.w0 * (1 - i / br.n) + .5;
@@ -333,7 +337,8 @@ export function startThorns(canvas: HTMLCanvasElement) {
     const p = reduceMotion ? 1 : Math.min(1, (t - t0) / MOTION.growSec);
     // 伸びきった後は上限を外し、VINE で長くしても先が切れないようにする
     const grow = p < 1 ? H * 1.5 * (1 - Math.pow(1 - p, 3)) : Infinity;
-    const printing = !copier || t >= nextPrint;
+    // 伸びている間は1コマの変化が大きく、間を空けて刷るとコマ落ちに見えるので毎フレーム刷る
+    const printing = !copier || t >= nextPrint || p < 1;
     const g = printing ? (copier ? sg : ctx) : null;
     if (g) {
       if (g === sg) g.clearRect(0, 0, W, H);
@@ -344,9 +349,14 @@ export function startThorns(canvas: HTMLCanvasElement) {
     for (const v of vines) motion += stepBranch(g, v.br, v.x, -10, v.a0, 0, v, t, dt, grow);
     if (!copier) return;
     if (printing) {
-      copier.print(src);
-      jx = rand(-1, 1) * COPY.jitter;
-      jy = rand(-1, 1) * COPY.jitter;
+      // 伸びている先端は細く、トナーが乗るかの境目にある。むらを刷るたびに変えると先端が出たり消えたりして、
+      // 見た目の長さが前後に行き来してカクつく。伸びている間はむらと紙の位置を固定する
+      const growing = p < 1;
+      copier.print(src, !growing);
+      if (!growing) {
+        jx = rand(-1, 1) * COPY.jitter;
+        jy = rand(-1, 1) * COPY.jitter;
+      }
       // 伸びている途中やカーソルで弾かれたときは細かく刷り、静かなときは長く止める
       const fast = Math.min(1, (p < 1 ? 1 : 0) + motion / 3);
       nextPrint = t + COPY.holdSlow + (COPY.holdFast - COPY.holdSlow) * fast;
