@@ -6,7 +6,6 @@ import { Metadata } from "next";
 import SecretMessage from "@/components/SecretMessage";
 
 const notoSerif = Noto_Serif_JP({
-  weight: "400",
   subsets: ["latin"],
   preload: true
 });

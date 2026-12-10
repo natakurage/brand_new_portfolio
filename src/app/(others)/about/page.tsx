@@ -80,7 +80,7 @@ export default function AboutPage() {
   const { profileTable, timeLineEvents } = about;
   return (
     <>
-      <div className="text-6xl text-end rotate-6 z-10 relative font-bold">
+      <div className="text-6xl text-end rotate-6 z-10 relative font-black">
         <span className="inline-block">痛みを</span>
         <span className="inline-block">越えろ。</span>
       </div>
@@ -118,7 +118,7 @@ export default function AboutPage() {
         )
       }
       </div>
-      <div className="text-4xl sm:text-6xl -rotate-6 z-10 relative font-bold text-start my-5">
+      <div className="text-4xl sm:text-6xl -rotate-6 z-10 relative font-black text-start my-5">
         <span className="inline-block">地獄でお会い</span>
         <span className="inline-block">しましょう。</span>
       </div>
